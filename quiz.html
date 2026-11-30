@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100e">
+  <title>Quiz — Votre Réalité dominante | Scarabée Doré</title>
+  <meta name="description" content="Découvrez votre Réalité dominante parmi les 4 Réalités de la méthode Choisir sans repartir de zéro : les faits, l'énergie, l'environnement, le coût. 20 questions, aucune donnée collectée.">
+  <link rel="canonical" href="https://scarabeedore.github.io/quiz.html">
+  <link rel="icon" type="image/png" href="assets/scarabee-icon.png">
+  <style>
+    :root{--ink:#11100e;--ink2:#1b1916;--paper:#f3eee4;--gold:#c9a45a;--gold2:#e2c887;--muted:#b8afa1;--line:rgba(201,164,90,.28);--serif:Georgia,'Times New Roman',serif;--sans:Arial,Helvetica,sans-serif}
+    *{box-sizing:border-box}body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--sans);line-height:1.7}a{color:inherit}
+    header{position:sticky;top:0;z-index:50;background:rgba(17,16,14,.94);backdrop-filter:blur(14px);border-bottom:1px solid rgba(201,164,90,.16)}.nav{min-height:78px;width:min(1160px,calc(100% - 44px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:11px;text-decoration:none}.brand img{width:40px;height:40px;object-fit:contain}.brand strong{font:600 1.35rem var(--serif);letter-spacing:.04em}.back-link{font-size:.78rem;color:var(--gold2);text-decoration:none}.back-link:hover{text-decoration:underline}
+    main{width:min(760px,calc(100% - 44px));margin:auto;padding:68px 0 88px}
+    .eyebrow{color:var(--gold2);font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700}
+    h1{font:500 clamp(2.2rem,4.6vw,3.4rem)/1.05 var(--serif);margin:12px 0 18px}
+    .intro{color:#c9c0b3;max-width:640px}
+    .disclaimer{margin-top:24px;padding:17px;border-left:3px solid #9e792f;background:rgba(201,164,90,.12);font-size:.8rem;color:var(--muted)}
+    .progress{height:3px;background:var(--ink2);border-radius:999px;margin:34px 0 26px;overflow:hidden}
+    .progress .bar{height:100%;width:0%;background:var(--gold);transition:width .4s ease}
+    .question-count{color:var(--gold2);font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700}
+    .quiz-question{font:500 1.35rem/1.3 var(--serif);color:var(--paper);margin:14px 0 26px}
+    .answer{display:block;width:100%;text-align:left;background:var(--ink2);border:1px solid var(--line);border-radius:10px;color:var(--paper);font:400 .95rem var(--sans);padding:16px 20px;margin-top:12px;cursor:pointer;transition:border-color .2s,transform .2s}
+    .answer:hover{border-color:var(--gold);transform:translateX(5px)}
+    .result-card{background:var(--ink2);border:1px solid var(--gold);border-radius:12px;padding:34px;margin-top:30px}
+    .result-card .profile{color:var(--gold2);font:600 1.7rem var(--serif);margin:0 0 4px}
+    .result-card .subtitle{color:var(--gold2);font-size:.72rem;letter-spacing:.17em;text-transform:uppercase;font-weight:700;margin-bottom:20px}
+    .result-card p{color:#c9c0b3;font-size:.94rem}
+    .result-card strong{color:var(--paper)}
+    .score-line{color:var(--muted);font-size:.8rem;margin-top:20px}
+    .actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:30px;justify-content:center}
+    .button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:11px 18px;border:1px solid var(--gold);color:var(--gold2);text-decoration:none;text-transform:uppercase;letter-spacing:.08em;font-size:.7rem;font-weight:700;background:transparent;cursor:pointer;font-family:var(--sans);transition:background .2s,color .2s}.button:hover{background:var(--gold);color:var(--ink)}.button.filled{background:var(--gold);color:var(--ink)}
+    footer{border-top:1px solid var(--line);padding:28px 0 38px;color:var(--muted);font-size:.73rem;text-align:center;width:min(960px,calc(100% - 44px));margin:auto}
+    footer a{color:var(--muted)}
+  </style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="brand" href="index.html"><img src="assets/scarabee-icon.png" alt=""><strong>Scarabée Doré</strong></a>
+    <a class="back-link" href="index.html">← Retour au site</a>
+  </div>
+</header>
+<main>
+  <div class="eyebrow">La méthode des 4 Réalités</div>
+  <h1>Votre Réalité dominante.</h1>
+  <p class="intro">20 situations, un choix par situation. Répondez spontanément : il n'y a pas de bonne réponse. À la fin, vous découvrirez la Réalité qui guide vos décisions — et ce qu'elle vous coûte peut-être.</p>
+  <p class="disclaimer">Ce quiz fonctionne entièrement dans votre navigateur : aucune réponse n'est transmise ni enregistrée. Il s'agit d'un outil de réflexion, sans valeur de diagnostic.</p>
+
+  <div id="quiz-zone">
+    <div class="progress"><div class="bar" id="bar"></div></div>
+    <p class="question-count" id="count"></p>
+    <p class="quiz-question" id="question"></p>
+    <div id="answers"></div>
+  </div>
+
+  <div id="result-zone" style="display:none;">
+    <div class="result-card" id="result-card"></div>
+    <div class="actions">
+      <a class="button filled" href="mailto:scarabee.dore21@gmail.com?subject=Mon%20R%C3%A9sultat%20au%20quiz%20des%204%20R%C3%A9alit%C3%A9s&body=Bonjour%20Sandra%2C%0A%0AJ%27ai%20fait%20le%20quiz%20des%204%20R%C3%A9alit%C3%A9s.%0A%0AMon%20profil%20%3A%20%0ACe%20que%20j%27aimerais%20%C3%A9claircir%20%3A%20%0A%0A%C3%80%20bient%C3%B4t%2C">En parler avec Sandra</a>
+      <a class="button" href="index.html#livre">Découvrir le livre</a>
+      <button class="button" id="restart" type="button">Recommencer</button>
+    </div>
+  </div>
+</main>
+<footer>
+  <p>© 2026 Scarabée Doré — Sandra Duarte · <a href="index.html">Accueil</a> · <a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></p>
+</footer>
+
+<script>
+  const questions = [
+    {
+      q: "Face à une décision importante, votre tout premier réflexe :",
+      a: ["Je rassemble les faits, les chiffres, ce qui est vérifiable.", "J'écoute ce que je ressens et ce qu'il me reste comme énergie.", "Je pense d'abord aux personnes que cette décision va toucher.", "Je calcule ce qu'elle va me coûter en temps, en argent, en forces."]
+    },
+    {
+      q: "Quelqu'un vous propose une belle opportunité. Vous :",
+      a: ["Demandez des détails concrets, par écrit, avant de répondre.", "Vérifiez si cette idée vous donne de l'énergie ou vous pèse déjà.", "Réfléchissez à l'effet sur vos proches et votre entourage.", "Regardez d'abord le budget et ce que vous devrez sacrifier."]
+    },
+    {
+      q: "Votre plus grande crainte en changeant de voie :",
+      a: ["Vous tromper faute d'informations fiables.", "Perdre l'équilibre fragile qui vous maintient debout.", "Décevoir ou inquiéter les gens qui comptent.", "Ne plus pouvoir joindre les deux bouts."]
+    },
+    {
+      q: "Après une journée chargée, ce qui vous pèse le plus :",
+      a: ["Les imprévus que vous n'avez pas pu anticiper.", "Les émotions accumulées que personne ne voit.", "Les tensions ou malentendus avec les autres.", "Le sentiment d'avoir payé trop cher, pour pas assez."]
+    },
+    {
+      q: "Pour vous, une décision est « bonne » quand :",
+      a: ["Elle repose sur des éléments concrets et vérifiés.", "Elle respecte votre rythme et ne vous vide pas.", "Elle reste acceptable pour les personnes concernées.", "Elle tient dans vos contraintes réelles, sans illusion."]
+    },
+    {
+      q: "Quand vous lisez un témoignage de réussite éclatante, vous :",
+      a: ["Vous demandez ce qui, concrètement, a rendu cela possible.", "Repérez le prix caché : l'énergie, la santé, les sacrifices.", "Pensez à ce que cela implique pour sa famille et ses proches.", "Calculez combien cela a coûté et si vous pourriez le faire."]
+    },
+    {
+      q: "Ce qui vous fait le plus douter de vos capacités :",
+      a: ["Le manque de repères objectifs sur ce que vous avez réalisé.", "La fatigue, qui brouille votre confiance.", "Les remarques ou le regard des autres.", "Les contraintes matérielles qui semblent tout bloquer."]
+    },
+    {
+      q: "Face à un conseil du type « lâche tout et fonce », vous :",
+      a: ["Demandez des données : combien ont réussi, et comment ?", "Sentez immédiatement que votre énergie ne suivra pas.", "Pensez à qui subirait les conséquences avec vous.", "Vérifiez ce que « foncer » coûterait vraiment, ligne par ligne."]
+    },
+    {
+      q: "Dans une période de changement, votre besoin le plus fort :",
+      a: ["Avoir des informations fiables pour arrêter de tourner en rond.", "Préserver un minimum de calme et de récupération.", "Garder des liens solides, ne pas traverser ça seule.", "Un plan chiffré et daté, réaliste."]
+    },
+    {
+      q: "Ce qui vous épuise le plus au quotidien :",
+      a: ["L'incertitude, le flou, le manque de visibilité.", "Devoir être disponible et souriante en permanence.", "Gérer les attentes et les émotions des autres.", "Courir après le temps et l'argent."]
+    },
+    {
+      q: "Quand vous imaginez votre vie dans 5 ans, vous regardez d'abord :",
+      a: ["Où vous en serez concrètement, point par point.", "Le niveau d'énergie et de sérénité que vous aurez.", "Qui sera autour de vous et comment vous vous entendrez.", "Ce que vous aurez réussi à construire avec vos moyens réels."]
+    },
+    {
+      q: "Face à un choix difficile, votre entourage vous dirait que vous :",
+      a: ["Posez trop de questions avant de trancher.", "Vous inquiétez trop pour votre rythme et votre repos.", "Pensez trop aux autres avant de penser à vous.", "Comptez trop, calculez trop."]
+    },
+    {
+      q: "Votre signal d'alerte le plus fiable, quand quelque chose ne va pas :",
+      a: ["Les faits ne collent plus : chiffres, délais, résultats.", "Votre corps lâche : fatigue, sommeil, tensions.", "Les relations se tendent autour de vous.", "Les comptes, l'agenda, tout devient trop juste."]
+    },
+    {
+      q: "Pour reprendre confiance en vous, ce qui vous aide le plus :",
+      a: ["Revoir la liste objective de ce que vous avez déjà accompli.", "Retrouver des moments qui vous ressourcent vraiment.", "Être entourée et encouragée par les bonnes personnes.", "Avoir un petit objectif atteignable, et le tenir."]
+    },
+    {
+      q: "Face à une décision, votre entourage vous dit souvent :",
+      a: ["« Tu analyses trop, tu devrais te lancer. »", "« Tu en fais trop, tu devrais te reposer. »", "« Pense un peu plus à toi, pas qu'aux autres. »", "« Arrête de tout calculer, tu ne finiras jamais. »"]
+    },
+    {
+      q: "Ce qui vous fait dire « oui » alors que vous voudriez dire « non » :",
+      a: ["L'absence d'arguments solides pour refuser.", "La peur de l'onde de choc émotionnelle, pour vous ou l'autre.", "Ne pas vouloir décevoir ou créer un conflit.", "Le besoin de sécuriser la situation, financièrement ou pratiquement."]
+    },
+    {
+      q: "Votre définition du « vrai luxe », dans la vie :",
+      a: ["Savoir exactement où vous en êtes, sans zone d'ombre.", "Une énergie stable, des journées qui ne vous vident pas.", "Des relations où vous n'avez pas à jouer un rôle.", "Des marges : de temps, d'argent, de souffle."]
+    },
+    {
+      q: "Quand une période difficile se termine, vous :",
+      a: ["Faites le bilan factuel de ce qui a marché et de ce qui a raté.", "Prenez conscience à quel point vous étiez vidée.", "Réparez les liens qui ont souffert pendant cette période.", "Remettez de l'ordre dans le budget et l'organisation."]
+    },
+    {
+      q: "Face à un projet qui vous attire mais vous fait peur, vous :",
+      a: ["Cherchez des preuves que c'est faisable dans votre cas.", "Testez d'abord ce qu'il vous fait vivre, à petite dose.", "Parlez-en aux personnes concernées pour ajuster ensemble.", "Découpez le projet en étapes que vous pouvez vous permettre."]
+    },
+    {
+      q: "« Décider sans repartir de zéro », pour vous, cela veut dire :",
+      a: ["Partir de faits exacts, pas d'une image idéalisée de vous.", "Ne pas reconstruire au prix de votre énergie restante.", "Décider sans casser ce qui vous porte autour de vous.", "Avancer avec vos moyens réels, pas avec des moyens imaginaires."]
+    }
+  ];
+
+  const profiles = {
+    faits: {
+      name: "Le Vérificateur",
+      reality: "Réalité des faits",
+      text: "Vous décidez à partir de ce qui est vérifiable : chiffres, expériences concrètes, situations réelles. Votre force : quand vous vous engagez, c'est sur des bases solides, et vous ne vous laissez pas vendre des rêves. Votre angle mort : à force de vouloir toutes les garanties avant d'agir, vous pouvez rester en attente alors que l'essentiel est déjà clair. Votre quatrième possibilité : accepter de décider avec 80 % des informations, plutôt que d'attendre des preuves qui n'arriveront jamais.",
+      advice: "Dans la méthode des 4 Réalités, votre travail sera de compléter votre regard par l'énergie : un plan parfait ne sert à rien si vous êtes trop épuisée pour le suivre."
+    },
+    energie: {
+      name: "Le Protecteur",
+      reality: "Réalité de l'énergie",
+      text: "Vous décidez à partir de ce que vous ressentez et de ce qui vous ressource ou vous épuise. Votre force : vous détectez très tôt ce qui ne vous convient pas, avant que les faits ne l'aient prouvé. Votre angle mort : la peur de vous vider peut vous faire renoncer à des choses qui, bien encadrées, vous feraient grandir. Votre quatrième possibilité : distinguer ce qui est vraiment trop pour vous de ce qui est simplement inconfortable.",
+      advice: "Dans la méthode des 4 Réalités, votre travail sera de compléter votre regard par les faits : votre ressenti est une donnée précieuse, pas une preuve. Les deux ensemble décident mieux."
+    },
+    environnement: {
+      name: "Le Négociateur",
+      reality: "Réalité de l'environnement",
+      text: "Vous décidez à partir des personnes concernées : vos proches, vos collègues, les attentes autour de vous. Votre force : vos décisions tiennent la distance, parce qu'elles ne cassent pas ce qui vous porte. Votre angle mort : vous pouvez vous effacer au point de ne plus savoir ce que vous voulez, indépendamment de ce que les autres attendent. Votre quatrième possibilité : négocier votre place au lieu de l'ajuster en silence.",
+      advice: "Dans la méthode des 4 Réalités, votre travail sera de compléter votre regard par le coût : ce que vous payez, en énergie et en temps, pour maintenir l'accord autour de vous."
+    },
+    cout: {
+      name: "Le Stratège",
+      reality: "Réalité du coût",
+      text: "Vous décidez à partir des contraintes réelles : budget, temps, marges, conséquences pratiques. Votre force : vos projets tiennent debout, parce qu'ils sont construits avec vos moyens réels et non avec des moyens imaginaires. Votre angle mort : le calcul peut devenir une cage — refuser par sécurité des choix qui, préparés autrement, étaient possibles. Votre quatrième possibilité : chiffrer ce que coûte aussi le fait de ne rien changer.",
+      advice: "Dans la méthode des 4 Réalités, votre travail sera de compléter votre regard par l'environnement : certaines décisions impossibles seules deviennent réalistes quand elles sont partagées."
+    }
+  };
+
+  const keys = ["faits", "energie", "environnement", "cout"];
+  let current = 0;
+  const scores = { faits: 0, energie: 0, environnement: 0, cout: 0 };
+
+  const questionEl = document.getElementById("question");
+  const answersEl = document.getElementById("answers");
+  const countEl = document.getElementById("count");
+  const barEl = document.getElementById("bar");
+  const quizZone = document.getElementById("quiz-zone");
+  const resultZone = document.getElementById("result-zone");
+  const resultCard = document.getElementById("result-card");
+
+  function showQuestion() {
+    const q = questions[current];
+    countEl.textContent = "Question " + (current + 1) + " / " + questions.length;
+    barEl.style.width = (current / questions.length * 100) + "%";
+    questionEl.textContent = q.q;
+    answersEl.innerHTML = "";
+    q.a.forEach((answer, i) => {
+      const btn = document.createElement("button");
+      btn.className = "answer";
+      btn.type = "button";
+      btn.textContent = answer;
+      btn.addEventListener("click", () => answerChosen(i));
+      answersEl.appendChild(btn);
+    });
+  }
+
+  function answerChosen(i) {
+    scores[keys[i]]++;
+    current++;
+    if (current < questions.length) {
+      showQuestion();
+    } else {
+      barEl.style.width = "100%";
+      showResult();
+    }
+  }
+
+  function showResult() {
+    quizZone.style.display = "none";
+    resultZone.style.display = "block";
+    const max = Math.max(...keys.map(k => scores[k]));
+    const winners = keys.filter(k => scores[k] === max);
+
+    let html = "";
+    if (winners.length > 1) {
+      html += "<p class='subtitle'>Votre profil : combinaison de Réalités</p>";
+      html += "<p class='profile'>" + winners.map(k => profiles[k].name).join(" + ") + "</p>";
+      html += "<p>Vos Réalités dominantes sont à égalité : vous changez de regard selon la situation. C'est une vraie force de flexibilité — à condition de savoir quelle Réalité parle quand vous décidez.</p>";
+      winners.forEach(k => {
+        html += "<p><strong>" + profiles[k].name + " — " + profiles[k].reality + ".</strong> " + profiles[k].text + "</p>";
+      });
+      html += "<p class='score-line'>Aucune réponse n'a été transmise ni enregistrée : ce quiz fonctionne uniquement dans votre navigateur. Il s'agit d'un outil de réflexion, sans valeur de diagnostic.</p>";
+    } else {
+      const p = profiles[winners[0]];
+      html += "<p class='subtitle'>Votre Réalité dominante : " + p.reality + "</p>";
+      html += "<p class='profile'>" + p.name + "</p>";
+      html += "<p>" + p.text + "</p>";
+      html += "<p>" + p.advice + "</p>";
+      html += "<p class='score-line'>Détail : " + keys.map(k => profiles[k].name + " " + scores[k] + "/" + questions.length).join(" · ") + "</p>";
+      html += "<p class='score-line'>Aucune réponse n'a été transmise ni enregistrée : ce quiz fonctionne uniquement dans votre navigateur. Il s'agit d'un outil de réflexion, sans valeur de diagnostic.</p>";
+    }
+    resultCard.innerHTML = html;
+    resultZone.scrollIntoView({ behavior: "smooth" });
+  }
+
+  document.getElementById("restart").addEventListener("click", () => {
+    current = 0;
+    keys.forEach(k => scores[k] = 0);
+    resultZone.style.display = "none";
+    quizZone.style.display = "block";
+    showQuestion();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  showQuestion();
+</script>
+</body>
+</html>
