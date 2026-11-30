@@ -1,174 +1,67 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Scarabée Doré | Haute Performance & Transformation</title>
-    <style>
-        :root {
-            --gold: #D4AF37;
-            --black: #0a0a0a;
-            --white: #ffffff;
-            --grey: #1a1a1a;
-        }
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100e">
+  <title>Scarabée Doré — Accompagnement professionnel &amp; méthode ÉLYSCA</title>
+  <meta name="description" content="Accompagnement pour relire votre parcours, retrouver vos appuis et construire une piste professionnelle qui vous ressemble. Méthode ÉLYSCA. Entretien découverte de 20 min gratuit et sans engagement.">
+  <link rel="canonical" href="https://scarabeedore.github.io/">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Sandra Duarte">
+  <link rel="icon" type="image/png" href="assets/scarabee-icon.png">
 
-        body {
-            margin: 0;
-            background-color: var(--black);
-            color: var(--white);
-            font-family: 'Georgia', serif;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            overflow-x: hidden;
-            line-height: 1.6;
-        }
+  <!-- Aperçu partage réseaux sociaux (LinkedIn, WhatsApp, Facebook) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="fr_FR">
+  <meta property="og:site_name" content="Scarabée Doré">
+  <meta property="og:title" content="Scarabée Doré — Accompagnement professionnel & méthode ÉLYSCA">
+  <meta property="og:description" content="Relire votre parcours atypique ou non linéaire, retrouver vos appuis et construire une piste professionnelle qui vous ressemble. Entretien découverte de 20 min gratuit.">
+  <meta property="og:url" content="https://scarabeedore.github.io/">
+  <meta property="og:image" content="https://scarabeedore.github.io/assets/scarabee-icon.png">
 
-        /* EFFET REVEAL (SCROLL) */
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 1s ease-out; }
-        .reveal.active { opacity: 1; transform: translateY(0); }
+  <!-- Aperçu X / Twitter -->
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Scarabée Doré — Accompagnement professionnel & méthode ÉLYSCA">
+  <meta name="twitter:description" content="Accompagnement individuel pour parcours atypiques et transitions professionnelles. Méthode ÉLYSCA. Entretien découverte de 20 min gratuit.">
+  <meta name="twitter:image" content="https://scarabeedore.github.io/assets/scarabee-icon.png">
 
-        /* HEADER & LOGO */
-        .header {
-            margin-top: 60px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 20px;
-            padding: 0 20px;
-        }
-
-        .logo {
-            width: 110px;
-            height: auto;
-            border-radius: 12px;
-            filter: drop-shadow(0 0 18px rgba(212, 175, 55, 0.35));
-            transition: transform 0.35s ease, filter 0.35s ease;
-        }
-
-        .logo:hover {
-            transform: scale(1.04);
-            filter: drop-shadow(0 0 25px rgba(212, 175, 55, 0.6));
-        }
-
-        h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); color: var(--gold); margin: 0; }
-        h2 { color: var(--gold); font-size: 1.8rem; margin-bottom: 40px; text-transform: uppercase; letter-spacing: 2px; }
-
-        nav { display: flex; gap: 15px; margin: 40px 0; flex-wrap: wrap; justify-content: center; }
-        nav a { color: var(--white); text-decoration: none; font-size: 0.7rem; letter-spacing: 2px; text-transform: uppercase; position: relative; padding: 5px; }
-        nav a::after { content: ""; position: absolute; width: 0; height: 1px; background: var(--gold); left: 0; bottom: 0; transition: 0.3s; }
-        nav a:hover::after { width: 100%; }
-
-        /* VIDEO & CTA */
-        .video-container { width: 120px; margin-bottom: 40px; }
-        video { width: 100%; border-radius: 12px; filter: drop-shadow(0 0 20px rgba(212,175,55,0.3)); }
-        .cta-button { display: inline-block; padding: 15px 35px; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; transition: 0.4s; font-weight: bold; margin: 20px 0; }
-        .cta-button:hover { background: var(--gold); color: var(--black); box-shadow: 0 0 20px rgba(212,175,55,0.4); }
-
-        /* SECTIONS GÉNÉRALES */
-        .section { max-width: 900px; padding: 100px 20px; border-bottom: 1px solid rgba(212,175,55,0.1); width: 100%; box-sizing: border-box; }
-
-        /* GRILLE DE FORMATIONS & BLOG */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; margin-top: 40px; }
-
-        .card { background: var(--grey); border: 1px solid rgba(212,175,55,0.1); padding: 30px; border-radius: 15px; transition: 0.4s; text-align: left; }
-        .card:hover { border-color: var(--gold); transform: translateY(-10px); }
-        .card h3 { color: var(--gold); margin-top: 0; }
-        .card p { font-size: 0.9rem; opacity: 0.8; }
-
-        /* PORTFOLIO / BLOG STYLÉ */
-        .blog-post { position: relative; overflow: hidden; border-radius: 15px; height: 250px; background: linear-gradient(45deg, #1a1a1a, #000); display: flex; align-items: flex-end; padding: 20px; text-decoration: none; border: 1px solid rgba(212,175,55,0.1); }
-        .blog-post:hover { border-color: var(--gold); }
-        .blog-post h3 { color: var(--white); font-size: 1.1rem; margin: 0; text-shadow: 2px 2px 4px #000; }
-        .tag { position: absolute; top: 20px; right: 20px; background: var(--gold); color: var(--black); padding: 5px 10px; font-size: 0.6rem; font-weight: bold; text-transform: uppercase; border-radius: 5px; }
-    </style>
-</head>
-<body>
-
-    <div class="header reveal">
-        <img src="logo.jpg" alt="Logo Scarabée Doré" class="logo">
-        <h1>Tu n’es pas bloquée par hasard.</h1>
-    </div>
-
-    <nav class="reveal">
-        <a href="#">Accueil</a>
-        <a href="#accompagnements">Coaching</a>
-        <a href="#formations">Formations</a>
-        <a href="#portfolio">Journal</a>
-        <a href="mailto:tonemail@gmail.com">Postuler</a>
-    </nav>
-
-    <div class="video-container reveal">
-        <video autoplay loop muted playsinline>
-            <source src="video.mp4" type="video/mp4">
-        </video>
-    </div>
-
-    <!-- SECTION FORMATIONS -->
-    <div class="section reveal" id="formations">
-        <h2>Formations & Transmissions</h2>
-        <p>Des programmes en autonomie pour celles qui veulent avancer à leur rythme.</p>
-        <div class="grid">
-            <div class="card">
-                <div style="font-size: 2rem; margin-bottom: 15px;">💎</div>
-                <h3>L'Architecture de la Clarté</h3>
-                <p>Maîtriser tes mécanismes de blocage pour ne plus jamais subir tes cycles d'auto-sabotage.</p>
-                <a href="#" class="cta-button" style="padding: 10px 20px; font-size: 0.6rem;">Découvrir</a>
-            </div>
-            <div class="card">
-                <div style="font-size: 2rem; margin-bottom: 15px;">🔥</div>
-                <h3>Puissance Mentale</h3>
-                <p>Développer une psychologie de haute performance sans sacrifier ton intuition.</p>
-                <a href="#" class="cta-button" style="padding: 10px 20px; font-size: 0.6rem;">En savoir plus</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- SECTION PORTFOLIO / BLOG -->
-    <div class="section reveal" id="portfolio">
-        <h2>Journal d'Insights</h2>
-        <p>Réflexions, études de cas et pensées brutes sur la performance et l'alignement.</p>
-        <div class="grid">
-            <a href="#" class="blog-post">
-                <span class="tag">Mental</span>
-                <h3>Pourquoi l'analyse tue ton action.</h3>
-            </a>
-            <a href="#" class="blog-post">
-                <span class="tag">Cas Client</span>
-                <h3>De 0 à la clarté totale en 48h.</h3>
-            </a>
-            <a href="#" class="blog-post">
-                <span class="tag">Vision</span>
-                <h3>Le luxe d'être soi-même.</h3>
-            </a>
-        </div>
-        <a href="#" class="cta-button" style="margin-top: 50px;">Lire tout le journal</a>
-    </div>
-
-    <!-- SECTION CONTACT -->
-    <div class="section reveal">
-        <h2>Passer à l'action</h2>
-        <p>Ne reste pas une spectatrice de ta propre vie.</p>
-        <a href="mailto:tonemail@gmail.com" class="cta-button">Prendre rendez-vous</a>
-    </div>
-
-    <div style="margin-bottom: 100px;"></div>
-
-    <script>
-        const reveals = document.querySelectorAll(".reveal");
-        const revealOnScroll = () => {
-            reveals.forEach((el) => {
-                const windowHeight = window.innerHeight;
-                const elementTop = el.getBoundingClientRect().top;
-                if (elementTop < windowHeight - 100) {
-                    el.classList.add("active");
-                }
-            });
-        };
-        window.addEventListener("scroll", revealOnScroll);
-        window.addEventListener("load", revealOnScroll);
-    </script>
-
-</body>
-</html>
+  <!-- Données structurées Schema.org (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://scarabeedore.github.io/#website",
+        "url": "https://scarabeedore.github.io/",
+        "name": "Scarabée Doré",
+        "inLanguage": "fr-FR"
+      },
+      {
+        "@type": "ProfessionalService",
+        "@id": "https://scarabeedore.github.io/#business",
+        "name": "Scarabée Doré",
+        "url": "https://scarabeedore.github.io/",
+        "logo": "https://scarabeedore.github.io/assets/scarabee-icon.png",
+        "image": "https://scarabeedore.github.io/assets/scarabee-icon.png",
+        "email": "scarabee.dore21@gmail.com",
+        "founder": {
+          "@type": "Person",
+          "name": "Sandra Duarte",
+          "jobTitle": "Accompagnante professionnelle et conceptrice de la méthode ÉLYSCA"
+        },
+        "areaServed": {
+          "@type": "Country",
+          "name": "France"
+        },
+        "availableChannel": {
+          "@type": "ServiceChannel",
+          "serviceLocation": {
+            "@type": "VirtualLocation"
+          }
+        },
+        "description": "Accompagnement professionnel individuel à distance et ateliers autour de la démarche ÉLYSCA pour relire les parcours atypiques et préparer une décision professionnelle.",
+        "hasOfferCatalog": {
+          "@type": "OfferCatalog",
+          "name":
